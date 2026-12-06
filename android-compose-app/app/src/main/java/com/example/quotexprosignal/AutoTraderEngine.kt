@@ -35,6 +35,14 @@ class AutoTraderEngine(
     val uiState: StateFlow<AutoTraderUiState> = _uiState.asStateFlow()
 
     private var executionToken: Int = 0
+    private var lastTradeOffsetMs: Int? = null
+
+    private fun pickRandomTradeOffsetMs(): Int {
+        val candidates = (-5..5).filter { it != lastTradeOffsetMs }
+        val chosen = candidates.random()
+        lastTradeOffsetMs = chosen
+        return chosen
+    }
     private var logCounter: Long = 0L
     private var lastDomPollMs: Long = 0L
     private val clickIntervalMs: Long = 85L
@@ -417,8 +425,12 @@ class AutoTraderEngine(
                 return
             }
 
+            val offsetMs = pickRandomTradeOffsetMs()
+            val adjustedTargetMs = targetMs + offsetMs
+            val offsetLabel = if (offsetMs >= 0) "+${offsetMs}ms" else "${offsetMs}ms"
+
             updateSlot(slot.id, "ACTIVE", "প্রস্তুত (${startClicks}x)")
-            addLog("🔔 শিডিউল প্রস্তুত: $shortTime | ${slot.dir} | ট্রেন্ড: $liveTrend1 | ক্লিক: ${startClicks}x (টার্গেট 0:00)", "action")
+            addLog("🔔 শিডিউল প্রস্তুত: $shortTime | ${slot.dir} | ট্রেন্ড: $liveTrend1 | ক্লিক: ${startClicks}x (টার্গেট 0:00 $offsetLabel)", "action")
             // 2x MTG pre-staging calculation
             val st0 = _uiState.value
             val potentialNextClicks = st0.currentClicks * 2
@@ -426,13 +438,13 @@ class AutoTraderEngine(
                 (st0.maxClicks == 0 || potentialNextClicks <= st0.maxClicks)
             val preStageNextAmount = if (canPreStageNext) (st0.baseAmount * potentialNextClicks) else null
 
-            // ----- TRADE 1 (PRE-ARMED, FIRES AT 0:00) -----
+            // ----- TRADE 1 (PRE-ARMED, FIRES AT RANDOMIZED [-5ms..+5ms] AROUND 0:00) -----
             val res1 = executeSingleBatch(
                 direction = slot.dir,
                 clicksMultiplier = st0.currentClicks,
                 label = "$shortTime মূল ট্রেড",
                 token = token,
-                targetMs = targetMs,
+                targetMs = adjustedTargetMs,
                 preStageNextAmount = preStageNextAmount
             )
 
@@ -642,7 +654,7 @@ class AutoTraderEngine(
                 if (rem <= 0L) break
                 val secDisp = String.format(Locale.US, "%.1f", (targetMs - System.currentTimeMillis()) / 1000.0)
                 setBanner("🎯 প্রস্তুত $label ($direction ${clicksMultiplier}x) — বাকি ${secDisp}s", "trading")
-                delay(if (rem > 120L) 40L else 12L)
+                delay(if (rem > 120L) 40L else if (rem > 20L) 8L else 1L)
             }
             if (!_uiState.value.isRunning || token != executionToken) return BatchResult(aborted = true)
         }

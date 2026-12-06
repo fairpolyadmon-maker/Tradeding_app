@@ -71,6 +71,7 @@
     clickLeadMs: 160,         // Fires 160ms before :00 so Quotex registers right at 0:00.0
     lastBalance: null,
     lastActiveTrades: 0,
+    lastTradeOffsetMs: null, // Last randomized offset in [-5, +5] ms so consecutive signals vary
     schedules: []           // [{ id, time: "HH:MM:SS", dir: "BUY"|"SELL", status: "PENDING"|"ACTIVE"|"WIN"|"LOSS"|"DRAW", note: "" }]
   };
 
@@ -1086,7 +1087,7 @@
         if (rem <= 0) break;
         const secDisp = ((targetMs - Date.now()) / 1000).toFixed(1);
         setBanner(`🎯 প্রস্তুত ${label} (${direction} ${clicksMultiplier}x) — ক্লিক বাকি ${secDisp}s`, 'trading');
-        await sleep(rem > 120 ? 40 : 12);
+        await sleep(rem > 120 ? 40 : (rem > 20 ? 8 : 1));
       }
       if (!state.isRunning || token !== state.executionToken) return { aborted: true };
     }
@@ -1362,6 +1363,16 @@
       (trend === 'DOWNTREND' && direction === 'BUY');
   }
 
+  // Pick a randomized offset in [-5, +5] ms that never repeats the previous signal's offset
+  function pickRandomTradeOffsetMs() {
+    const candidates = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].filter(
+      v => v !== state.lastTradeOffsetMs
+    );
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    state.lastTradeOffsetMs = chosen;
+    return chosen;
+  }
+
   // ========================================================================
   // SCHEDULE SLOT RUNNER (MAX 2 TRADES PER TIME SLOT: MAIN + 1 RECOVERY)
   // ========================================================================
@@ -1393,7 +1404,10 @@
     slot.note = `প্রস্তুত (${state.currentClicks}x)`;
     renderScheduleList();
 
-    addLog(`🔔 শিডিউল প্রস্তুত: ${shortTime} | ${slot.dir} | ট্রেন্ড: ${liveTrend1} | ক্লিক: ${state.currentClicks}x (টার্গেট 0:00)`, 'action');
+    const offsetMs = targetMs ? pickRandomTradeOffsetMs() : 0;
+    const adjustedTargetMs = targetMs ? (targetMs + offsetMs) : null;
+    const offsetLabel = offsetMs >= 0 ? `+${offsetMs}ms` : `${offsetMs}ms`;
+    addLog(`🔔 শিডিউল প্রস্তুত: ${shortTime} | ${slot.dir} | ট্রেন্ড: ${liveTrend1} | ক্লিক: ${state.currentClicks}x (টার্গেট 0:00 ${offsetLabel})`, 'action');
 
     try {
       // Determine if we should quietly pre-stage the 2x recovery amount 4s before Trade 1 expires
@@ -1402,9 +1416,9 @@
         (state.maxClicks === 0 || potentialNextClicks <= state.maxClicks);
       const preStageNextAmount = canPreStageNext ? (state.baseAmount * potentialNextClicks) : null;
 
-      // ----- TRADE 1 (PRE-ARMED AT -3s, FIRES AT EXACT 0:00.0!) -----
+      // ----- TRADE 1 (PRE-ARMED AT -3s, FIRES AT RANDOMIZED [-5ms..+5ms] AROUND 0:00.0!) -----
       const res1 = await executeSingleBatch(slot.dir, state.currentClicks, `${shortTime} মূল ট্রেড`, token, {
-        targetMs,
+        targetMs: adjustedTargetMs,
         preStageNextAmount
       });
       if (!res1 || res1.aborted) {
