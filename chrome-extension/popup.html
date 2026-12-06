@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Quotex Pro Signal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 310px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #070a12;
+      color: #f8fafc;
+      padding: 14px;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #243352;
+      margin-bottom: 12px;
+    }
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+    .title { font-size: 14px; font-weight: 800; }
+    .title span { color: #00E676; }
+    .sub { font-size: 10px; color: #38bdf8; font-weight: 700; margin-top: 2px; }
+    .status-box {
+      background: #162035;
+      border: 1px solid #243352;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #1e293b;
+      color: #94a3b8;
+    }
+    .badge.active { background: rgba(0, 230, 118, 0.15); color: #00E676; border: 1px solid #00E676; }
+    .btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #243352;
+      background: #162035;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #1e2c49; border-color: #38bdf8; }
+    .btn-primary {
+      background: linear-gradient(135deg, #00c853, #00e676);
+      color: #04120a;
+      border: none;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 10px 0 6px;
+    }
+    .mirrors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .mirror-btn {
+      padding: 7px 8px;
+      border-radius: 6px;
+      border: 1px solid #243352;
+      background: #0f1626;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mirror-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+    .note {
+      margin-top: 10px;
+      font-size: 10px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <img src="app-logo.png" alt="Logo" class="logo">
+    <div>
+      <div class="title">QUOTEX PRO <span>SIGNAL</span></div>
+      <div class="sub">EMA 9/21 + RSI + 2x AUTO-TRADER</div>
+    </div>
+  </div>
+
+  <div class="status-box">
+    <span>ট্যাব স্ট্যাটাস:</span>
+    <span id="status-badge" class="badge">Checking...</span>
+  </div>
+
+  <button id="btn-toggle" class="btn btn-primary">👁️ Show / Hide Signal Overlay</button>
+  <button id="btn-inject" class="btn">⚡ Load on Current Tab (Custom Mirror)</button>
+
+  <div class="section-label">Quotex Quick Launch</div>
+  <div class="mirrors">
+    <button class="mirror-btn" data-url="https://market-qx.info/en/demo-trade">🎯 Demo</button>
+    <button class="mirror-btn" data-url="https://market-qx.info/en/sign-in">🔑 Login</button>
+    <button class="mirror-btn" data-url="https://market-qx.pro/en/demo-trade">🌐 Mirror 1</button>
+    <button class="mirror-btn" data-url="https://qxbroker.com/en/demo-trade">⚡ Mirror 2</button>
+  </div>
+
+  <div class="note">
+    টিপস: Quotex চার্ট ওপেন করলে অটোমেটিক সিগন্যাল ও Auto-Trader ওভারলে চালু হবে। অন্য কোনো মিরর সাইটে থাকলে "Load on Current Tab" চাপুন।
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

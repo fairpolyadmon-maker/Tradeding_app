@@ -1,0 +1,8 @@
+{
+  "name": "quotex-pro-signal-browser",
+  "version": "1.0.0",
+  "description": "Quotex Trading Browser with EMA 9/21 Sure-Shot Signal Engine",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT"
+}

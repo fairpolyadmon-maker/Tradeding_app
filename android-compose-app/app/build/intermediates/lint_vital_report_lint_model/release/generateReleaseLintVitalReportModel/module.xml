@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="D:\quotex-pro-signal-browser\android-compose-app\app"
+    name=":app"
+    type="APP"
+    maven="QuotexProSignalMobile:app:unspecified"
+    agpVersion="8.7.2"
+    buildFolder="build"
+    bootClassPath="C:\Users\User\.gemini\antigravity\brain\28fac7f0-d251-441c-908e-78ef28e240c1\scratch\toolchain\sdk\platforms\android-34\android.jar;C:\Users\User\.gemini\antigravity\brain\28fac7f0-d251-441c-908e-78ef28e240c1\scratch\toolchain\sdk\build-tools\34.0.0\core-lambda-stubs.jar"
+    javaSourceLevel="17"
+    compileTarget="android-34"
+    neverShrinking="true">
+  <lintOptions
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="release"/>
+</lint-module>

@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Quotex Pro Signal - EMA 9/21 & Auto-Trader",
+  "version": "1.0.0",
+  "description": "Quotex Trading Extension with EMA 9/21 + RSI Sure-Shot Signal Engine & 2x Martingale Scheduled Auto-Trader",
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Quotex Pro Signal"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://market-qx.info/*",
+    "https://market-qx.pro/*",
+    "https://qxbroker.com/*",
+    "https://*.quotex.io/*",
+    "https://*.quotex.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://market-qx.info/*",
+        "https://market-qx.pro/*",
+        "https://qxbroker.com/*",
+        "https://*.quotex.io/*",
+        "https://*.quotex.com/*"
+      ],
+      "js": [
+        "overlay-ui.js",
+        "signal-engine.js",
+        "auto-trader.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "styles.css",
+        "app-logo.png",
+        "icons/icon128.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
