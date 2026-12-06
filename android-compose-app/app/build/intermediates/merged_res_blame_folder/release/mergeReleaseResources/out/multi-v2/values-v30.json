@@ -4,7 +4,7 @@
             "outputFile": "com.quotexpro.signal.mobile.app-mergeReleaseResources-39:/values-v30/values-v30.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\8.11.1\\transforms\\877ff0786146db63bf392b17c439b000\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
+                    "source": "C:\\Users\\Harun\\.gradle\\caches\\8.14.3\\transforms\\f5dbbba6a3a551e7133a895b232c289a\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

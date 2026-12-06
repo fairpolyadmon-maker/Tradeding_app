@@ -4,41 +4,7 @@
             "outputFile": "com.quotexpro.signal.mobile.app-mergeReleaseResources-39:/values-ur/values-ur.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\8.11.1\\transforms\\ea09aad5171353bad7b475d69315026b\\transformed\\core-1.13.1\\res\\values-ur\\values-ur.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,153,255,357,461,564,662,776",
-                        "endColumns": "97,101,101,103,102,97,113,100",
-                        "endOffsets": "148,250,352,456,559,657,771,872"
-                    },
-                    "to": {
-                        "startLines": "2,3,4,5,6,7,8,81",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "105,203,305,407,511,614,712,8432",
-                        "endColumns": "97,101,101,103,102,97,113,100",
-                        "endOffsets": "198,300,402,506,609,707,821,8528"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\8.11.1\\transforms\\8e535481b63e956f8ad2ded73a092204\\transformed\\foundation-release\\res\\values-ur\\values-ur.xml",
-                    "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,140",
-                        "endColumns": "84,86",
-                        "endOffsets": "135,222"
-                    },
-                    "to": {
-                        "startLines": "85,86",
-                        "startColumns": "4,4",
-                        "startOffsets": "8791,8876",
-                        "endColumns": "84,86",
-                        "endOffsets": "8871,8958"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\8.11.1\\transforms\\a014261f681eb9d03694412cd04c505e\\transformed\\ui-release\\res\\values-ur\\values-ur.xml",
+                    "source": "C:\\Users\\Harun\\.gradle\\caches\\8.14.3\\transforms\\c20ec558a55e2509fc7fef58a39c7f59\\transformed\\ui-release\\res\\values-ur\\values-ur.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -55,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\8.11.1\\transforms\\877ff0786146db63bf392b17c439b000\\transformed\\material3-release\\res\\values-ur\\values-ur.xml",
+                    "source": "C:\\Users\\Harun\\.gradle\\caches\\8.14.3\\transforms\\f5dbbba6a3a551e7133a895b232c289a\\transformed\\material3-release\\res\\values-ur\\values-ur.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -69,6 +35,40 @@
                         "startOffsets": "1452,1570,1692,1808,1926,2024,2121,2236,2371,2495,2635,2720,2824,2920,3020,3137,3267,3376,3520,3663,3792,3990,4115,4234,4357,4495,4592,4687,4811,4935,5036,5141,5247,5390,5539,5645,5749,5825,5921,6018,6130,6220,6311,6426,6506,6591,6694,6800,6897,7000,7085,7191,7290,7393,7514,7594,7696",
                         "endColumns": "117,121,115,117,97,96,114,134,123,139,84,103,95,99,116,129,108,143,142,128,197,124,118,122,137,96,94,123,123,100,104,105,142,148,105,103,75,95,96,111,89,90,114,79,84,102,105,96,102,84,105,98,102,120,79,101,93",
                         "endOffsets": "1565,1687,1803,1921,2019,2116,2231,2366,2490,2630,2715,2819,2915,3015,3132,3262,3371,3515,3658,3787,3985,4110,4229,4352,4490,4587,4682,4806,4930,5031,5136,5242,5385,5534,5640,5744,5820,5916,6013,6125,6215,6306,6421,6501,6586,6689,6795,6892,6995,7080,7186,7285,7388,7509,7589,7691,7785"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Harun\\.gradle\\caches\\8.14.3\\transforms\\8ab54136b132d1374da9bc88612aee61\\transformed\\foundation-release\\res\\values-ur\\values-ur.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,140",
+                        "endColumns": "84,86",
+                        "endOffsets": "135,222"
+                    },
+                    "to": {
+                        "startLines": "85,86",
+                        "startColumns": "4,4",
+                        "startOffsets": "8791,8876",
+                        "endColumns": "84,86",
+                        "endOffsets": "8871,8958"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Harun\\.gradle\\caches\\8.14.3\\transforms\\9d23bbf29cae1ba5ff1d2940a758f22a\\transformed\\core-1.13.1\\res\\values-ur\\values-ur.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,153,255,357,461,564,662,776",
+                        "endColumns": "97,101,101,103,102,97,113,100",
+                        "endOffsets": "148,250,352,456,559,657,771,872"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,81",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "105,203,305,407,511,614,712,8432",
+                        "endColumns": "97,101,101,103,102,97,113,100",
+                        "endOffsets": "198,300,402,506,609,707,821,8528"
                     }
                 }
             ]

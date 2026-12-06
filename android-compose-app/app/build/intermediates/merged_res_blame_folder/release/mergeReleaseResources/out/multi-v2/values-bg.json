@@ -4,24 +4,24 @@
             "outputFile": "com.quotexpro.signal.mobile.app-mergeReleaseResources-39:/values-bg/values-bg.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\8.11.1\\transforms\\ea09aad5171353bad7b475d69315026b\\transformed\\core-1.13.1\\res\\values-bg\\values-bg.xml",
+                    "source": "C:\\Users\\Harun\\.gradle\\caches\\8.14.3\\transforms\\8ab54136b132d1374da9bc88612aee61\\transformed\\foundation-release\\res\\values-bg\\values-bg.xml",
                     "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,152,262,364,465,572,677,796",
-                        "endColumns": "96,109,101,100,106,104,118,100",
-                        "endOffsets": "147,257,359,460,567,672,791,892"
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,143",
+                        "endColumns": "87,94",
+                        "endOffsets": "138,233"
                     },
                     "to": {
-                        "startLines": "2,3,4,5,6,7,8,81",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "105,202,312,414,515,622,727,8552",
-                        "endColumns": "96,109,101,100,106,104,118,100",
-                        "endOffsets": "197,307,409,510,617,722,841,8648"
+                        "startLines": "85,86",
+                        "startColumns": "4,4",
+                        "startOffsets": "8926,9014",
+                        "endColumns": "87,94",
+                        "endOffsets": "9009,9104"
                     }
                 },
                 {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\8.11.1\\transforms\\a014261f681eb9d03694412cd04c505e\\transformed\\ui-release\\res\\values-bg\\values-bg.xml",
+                    "source": "C:\\Users\\Harun\\.gradle\\caches\\8.14.3\\transforms\\c20ec558a55e2509fc7fef58a39c7f59\\transformed\\ui-release\\res\\values-bg\\values-bg.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -38,7 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\8.11.1\\transforms\\877ff0786146db63bf392b17c439b000\\transformed\\material3-release\\res\\values-bg\\values-bg.xml",
+                    "source": "C:\\Users\\Harun\\.gradle\\caches\\8.14.3\\transforms\\f5dbbba6a3a551e7133a895b232c289a\\transformed\\material3-release\\res\\values-bg\\values-bg.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -55,20 +55,20 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\8.11.1\\transforms\\8e535481b63e956f8ad2ded73a092204\\transformed\\foundation-release\\res\\values-bg\\values-bg.xml",
+                    "source": "C:\\Users\\Harun\\.gradle\\caches\\8.14.3\\transforms\\9d23bbf29cae1ba5ff1d2940a758f22a\\transformed\\core-1.13.1\\res\\values-bg\\values-bg.xml",
                     "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,143",
-                        "endColumns": "87,94",
-                        "endOffsets": "138,233"
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,152,262,364,465,572,677,796",
+                        "endColumns": "96,109,101,100,106,104,118,100",
+                        "endOffsets": "147,257,359,460,567,672,791,892"
                     },
                     "to": {
-                        "startLines": "85,86",
-                        "startColumns": "4,4",
-                        "startOffsets": "8926,9014",
-                        "endColumns": "87,94",
-                        "endOffsets": "9009,9104"
+                        "startLines": "2,3,4,5,6,7,8,81",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "105,202,312,414,515,622,727,8552",
+                        "endColumns": "96,109,101,100,106,104,118,100",
+                        "endOffsets": "197,307,409,510,617,722,841,8648"
                     }
                 }
             ]
